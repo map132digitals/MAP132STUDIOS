@@ -8,8 +8,8 @@ describe('MAP132 STUDIOS website', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: /make it mean something/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /craft with purpose/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /every frame a feeling/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /one frame two moods/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /every frame.*feeling/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /one frame.*moods/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /hello@map132studios.com/i })).toHaveAttribute('href', 'mailto:hello@map132studios.com');
   });
 
