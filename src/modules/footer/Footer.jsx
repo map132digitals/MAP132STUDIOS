@@ -1,0 +1,2 @@
+import React from 'react';
+export default function Footer(){return <footer className="footer"><a className="wordmark" href="#home"><span className="mark">M<span>132</span></span><i/><span className="wordmark-name">STUDIOS</span></a><span>© 2026 MAP132 STUDIOS. MADE WITH INTENT.</span><a href="#home">BACK TO TOP ↑</a></footer>}
