@@ -33,8 +33,8 @@ test('layout does not overflow horizontally at the target viewport', async ({ pa
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 1);
 });
 
-test('mobile navigation opens and closes after a link is selected', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'Mobile-specific navigation behaviour');
+test('mobile navigation opens and closes after a link is selected', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('mobile'), 'Mobile-specific navigation behaviour');
   await page.goto('/');
   const toggle = page.getByRole('button', { name: /toggle navigation/i });
   await expect(toggle).toBeVisible();
