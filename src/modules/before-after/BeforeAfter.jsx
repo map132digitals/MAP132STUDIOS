@@ -16,8 +16,8 @@ export default function BeforeAfter() {
         <div className="compare-treated">
           <img src={image} alt="" aria-hidden="true" loading="lazy" />
         </div>
-        <span className="compare-label compare-label-before">NATURAL</span>
-        <span className="compare-label compare-label-after">CINEMATIC GRADE</span>
+        <span className="compare-label compare-label-before">CINEMATIC GRADE</span>
+        <span className="compare-label compare-label-after">NATURAL</span>
         <span className="compare-divider" aria-hidden="true"><i /></span>
         <input
           className="compare-range"
