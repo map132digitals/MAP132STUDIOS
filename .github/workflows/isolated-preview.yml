@@ -1,0 +1,50 @@
+name: Isolated Preview
+
+on:
+  push:
+    branches: [feature/sprint-0-foundation]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: isolated-preview
+  cancel-in-progress: true
+
+jobs:
+  build-test-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Unit tests
+        run: npm test
+      - name: Install Chromium
+        run: npx playwright install chromium
+      - name: Responsive browser tests
+        run: npm run test:e2e
+      - name: Production build for Pages path
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload preview artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy isolated preview
+        id: deployment
+        uses: actions/deploy-pages@v4
