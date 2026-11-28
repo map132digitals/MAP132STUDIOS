@@ -3,6 +3,7 @@ import Navigation from './modules/navigation/Navigation.jsx';
 import Hero from './modules/hero/Hero.jsx';
 import Portfolio from './modules/portfolio/Portfolio.jsx';
 import Services from './modules/services/Services.jsx';
+import Process from './modules/process/Process.jsx';
 import Showreel from './modules/showreel/Showreel.jsx';
 import BeforeAfter from './modules/before-after/BeforeAfter.jsx';
 import Studio from './modules/studio/Studio.jsx';
@@ -28,6 +29,7 @@ export default function App() {
         </section>
         <Portfolio />
         <Services />
+        <Process />
         <Showreel />
         <BeforeAfter />
         <Studio />
