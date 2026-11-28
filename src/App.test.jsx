@@ -7,7 +7,7 @@ describe('MAP132 STUDIOS website',()=>{
  it('renders the primary studio message and main sections',()=>{
   render(<App/>);
   expect(screen.getByRole('heading',{name:/make it mean something/i})).toBeInTheDocument();
-  expect(screen.getByRole('region',{name:/what we do/i})).toBeInTheDocument();
+  expect(screen.getByRole('heading',{name:/craft with purpose/i})).toBeInTheDocument();
   expect(screen.getByRole('link',{name:/hello@map132studios.com/i})).toHaveAttribute('href','mailto:hello@map132studios.com');
  });
  it('filters portfolio cards by category',()=>{
