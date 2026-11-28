@@ -1,4 +1,5 @@
 import React from 'react';
+import PreviewTwo from './PreviewTwo.jsx';
 import Navigation from './modules/navigation/Navigation.jsx';
 import Hero from './modules/hero/Hero.jsx';
 import Portfolio from './modules/portfolio/Portfolio.jsx';
@@ -11,6 +12,7 @@ import Contact from './modules/contact/Contact.jsx';
 import Footer from './modules/footer/Footer.jsx';
 
 export default function App() {
+  if (window.location.pathname.startsWith('/preview-2')) return <PreviewTwo />;
   return (
     <div className="site-shell">
       <Navigation />
