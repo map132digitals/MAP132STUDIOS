@@ -5,7 +5,7 @@ const image = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto
 export default function BeforeAfter() {
   const [position, setPosition] = useState(52);
   return (
-    <section className="before-after section-pad" id="process" aria-labelledby="compare-title">
+    <section className="before-after section-pad" id="before-after" aria-labelledby="compare-title">
       <div className="eyebrow"><span />04 / THE FINISHING TOUCH</div>
       <div className="compare-heading">
         <h2 id="compare-title">One frame.<br/><em>Two moods.</em></h2>
