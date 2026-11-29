@@ -65,7 +65,7 @@ jobs:
 
       - name: Install baseline dependencies
         working-directory: baseline-source
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Rebuild existing foundation site unchanged at root
         working-directory: baseline-source
