@@ -42,7 +42,7 @@ jobs:
 
       - name: Install preview dependencies
         working-directory: preview-source
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Unit tests
         working-directory: preview-source
