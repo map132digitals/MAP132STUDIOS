@@ -2,7 +2,7 @@ name: Isolated Preview
 
 on:
   push:
-    branches: [feature/sprint-0-foundation]
+    branches: [fix/reference-board-100-percent-2026-11-29]
   workflow_dispatch:
 
 permissions:
@@ -10,41 +10,85 @@ permissions:
   pages: write
   id-token: write
 
+# GitHub Pages is a single site. Serialize deployments and rebuild the existing
+# foundation site at the root, then mount this PR preview under its own path.
 concurrency:
-  group: isolated-preview
-  cancel-in-progress: true
+  group: map132studios-pages-site
+  cancel-in-progress: false
 
 jobs:
   build-test-deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}previews/pr-3/
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout feature branch
+      - name: Checkout PR preview source
         uses: actions/checkout@v4
+        with:
+          ref: fix/reference-board-100-percent-2026-11-29
+          path: preview-source
+
+      - name: Checkout unchanged foundation site
+        uses: actions/checkout@v4
+        with:
+          ref: feature/sprint-0-foundation
+          path: baseline-source
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install dependencies
-        run: npm install
+
+      - name: Install preview dependencies
+        working-directory: preview-source
+        run: npm install --no-audit --no-fund
+
       - name: Unit tests
+        working-directory: preview-source
         run: npm test
+
       - name: Install Chromium
-        run: npx playwright install chromium
+        working-directory: preview-source
+        run: npx playwright install --with-deps chromium
+
       - name: Responsive browser tests
+        working-directory: preview-source
         run: npm run test:e2e
-      - name: Production build for Pages path
+
+      - name: Build PR preview at its isolated URL path
+        working-directory: preview-source
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
+          GITHUB_PAGES_BASE: /MAP132STUDIOS/previews/pr-3/
+
+      - name: Install baseline dependencies
+        working-directory: baseline-source
+        run: npm install --no-audit --no-fund
+
+      - name: Rebuild existing foundation site unchanged at root
+        working-directory: baseline-source
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+          GITHUB_PAGES_BASE: /MAP132STUDIOS/
+
+      - name: Assemble one Pages artifact without replacing the root preview
+        run: |
+          mkdir -p site/previews/pr-3
+          cp -a baseline-source/dist/. site/
+          cp -a preview-source/dist/. site/previews/pr-3/
+          touch site/.nojekyll
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload preview artifact
+
+      - name: Upload combined Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
-      - name: Deploy isolated preview
+          path: site
+
+      - name: Deploy isolated PR preview
         id: deployment
         uses: actions/deploy-pages@v4
